@@ -35,9 +35,9 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-12 items-center">
             {/* Left: Greeting, Name, Roles, Bio, Operational Reliability & CTAs */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <div className="md:col-span-7 space-y-4 sm:space-y-5">
               {/* Role strip */}
               <p className="text-xs sm:text-sm font-semibold text-[#52525B] flex flex-wrap items-center gap-x-2 gap-y-1">
                 {PROFILE.roles.map((role, i) => (
@@ -80,49 +80,30 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                 </p>
               </div>
 
-              {/* Primary CTAs & Quick Contact */}
-              <div className="pt-2 border-t border-[#1E1E24]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    id="hero-explore-btn"
-                    href="#brand-sync"
-                    className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-semibold text-xs sm:text-sm transition-colors"
-                  >
-                    <span>{UI_COPY.hero.ctaPrimary[lang]}</span>
-                    <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </a>
-                  <a
-                    id="hero-contact-btn"
-                    href="#contact"
-                    className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#F4FF7D] hover:bg-[#EAF852] text-[#1E1E24] font-semibold text-xs sm:text-sm border border-[#1E1E24]/15 transition-colors"
-                  >
-                    <span>{UI_COPY.hero.ctaSecondary[lang]}</span>
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </a>
-                </div>
-
-                <div className="text-left sm:text-right text-xs text-[#52525B] space-y-0.5">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="block hover:text-[#1E1E24] transition-colors"
-                  >
-                    {PROFILE.email}
-                  </a>
-                  <a
-                    href={PROFILE.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block hover:text-[#1E1E24] transition-colors"
-                  >
-                    {PROFILE.phoneDisplay}
-                  </a>
-                </div>
+              {/* Primary CTAs */}
+              <div className="pt-2 border-t border-[#1E1E24]/10 flex flex-wrap items-center gap-2.5">
+                <a
+                  id="hero-explore-btn"
+                  href="#brand-sync"
+                  className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  <span>{UI_COPY.hero.ctaPrimary[lang]}</span>
+                  <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </a>
+                <a
+                  id="hero-contact-btn"
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#F4FF7D] hover:bg-[#EAF852] text-[#1E1E24] font-semibold text-xs sm:text-sm border border-[#1E1E24]/15 transition-colors"
+                >
+                  <span>{UI_COPY.hero.ctaSecondary[lang]}</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </a>
               </div>
             </div>
 
-            {/* Right (Desktop) / Below (Mobile): Illustrated Mascot Portrait */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[270px] sm:max-w-[340px] lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
+            {/* Right (Tablet & Desktop) / Below (Mobile): Illustrated Mascot Portrait */}
+            <div className="md:col-span-5 flex justify-center md:justify-end">
+              <div className="relative w-full max-w-[270px] sm:max-w-[320px] md:max-w-full lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
                 <img
                   src={PROFILE.portraitIllustrated}
                   alt="Dwiyana Dharmayasa illustrated portrait"
