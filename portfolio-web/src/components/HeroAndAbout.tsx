@@ -23,11 +23,11 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
 
   return (
     <div id="top">
-      {/* 1. EDITORIAL COVER — 1-SCREEN SPLIT WITH ILLUSTRATED PORTRAIT */}
-      <section className="bg-white border-b border-[#1E1E24]/10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-8 lg:pt-10 pb-8 sm:pb-12 lg:pb-14">
+      {/* 1. UNIFIED HERO & ABOUT — 1-SCREEN EDITORIAL INTRO WITH ILLUSTRATED PORTRAIT */}
+      <section id="about" className="bg-white border-b border-[#1E1E24]/10 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-8 lg:pt-10 pb-10 sm:pb-12 lg:pb-14">
           {/* Editorial top metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[#52525B] mb-5 sm:mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[#52525B] mb-6 sm:mb-8">
             <span className="font-semibold text-[#1E1E24]">{UI_COPY.hero.eyebrow[lang]}</span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#1E1E24]" />
@@ -35,34 +35,56 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-            {/* Left: Identity + Iconic Oversized Portfolio Wordmark */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-5 sm:space-y-6">
-              <div>
-                <p className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-bold tracking-[-0.03em] text-[#1E1E24]">
-                  {PROFILE.name}
-                </p>
-                <p className="mt-1.5 text-sm sm:text-base text-[#52525B] flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  {PROFILE.roles.map((role, i) => (
-                    <React.Fragment key={role}>
-                      <span>{role}</span>
-                      {i < PROFILE.roles.length - 1 && (
-                        <span className="text-[#1E1E24]/30">/</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left: Greeting, Name, Roles, Bio, Operational Reliability & CTAs */}
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+              {/* Role strip */}
+              <p className="text-xs sm:text-sm font-semibold text-[#52525B] flex flex-wrap items-center gap-x-2 gap-y-1">
+                {PROFILE.roles.map((role, i) => (
+                  <React.Fragment key={role}>
+                    <span>{role}</span>
+                    {i < PROFILE.roles.length - 1 && (
+                      <span className="text-[#1E1E24]/30">/</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </p>
+
+              {/* Main H1 Greeting & Name */}
+              <h1 className="space-y-1">
+                <span className="block display-tight text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#1E1E24]">
+                  {UI_COPY.hero.greeting[lang]}
+                </span>
+                <span className="block heading-tight text-2xl sm:text-3xl lg:text-[2.5rem] font-semibold text-[#1E1E24]">
+                  {UI_COPY.hero.introTitle[lang]}
+                </span>
+              </h1>
+
+              {/* Lead + Bio */}
+              <p className="text-base sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
+                {UI_COPY.hero.lead[lang]}
+              </p>
+
+              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                {UI_COPY.hero.bio[lang]}
+              </p>
+
+              {/* Compact Operational Reliability block */}
+              <div className="surface-paper rounded-xl p-3.5 sm:p-4 border border-[#1E1E24]/10">
+                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#1E1E24] mb-1">
+                  <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
+                  <span>{UI_COPY.hero.workingEdgeLabel[lang]}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                  {UI_COPY.hero.workingEdgeBody[lang]}
                 </p>
               </div>
 
-              <h1 className="display-tight font-extrabold text-[#1E1E24] text-[clamp(4rem,17vw,5.5rem)] lg:text-[clamp(5.25rem,10.2vw,8.75rem)] select-none -ml-1">
-                Portfolio
-              </h1>
-
-              {/* Quick actions & direct contact strip */}
+              {/* Primary CTAs & Quick Contact */}
               <div className="pt-2 border-t border-[#1E1E24]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <a
-                    id="cover-explore-btn"
+                    id="hero-explore-btn"
                     href="#brand-sync"
                     className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-semibold text-xs sm:text-sm transition-colors"
                   >
@@ -70,7 +92,7 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                     <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                   <a
-                    id="cover-contact-btn"
+                    id="hero-contact-btn"
                     href="#contact"
                     className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#F4FF7D] hover:bg-[#EAF852] text-[#1E1E24] font-semibold text-xs sm:text-sm border border-[#1E1E24]/15 transition-colors"
                   >
@@ -79,7 +101,7 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                   </a>
                 </div>
 
-                <div className="text-left sm:text-right text-xs sm:text-sm text-[#52525B] space-y-0.5">
+                <div className="text-left sm:text-right text-xs text-[#52525B] space-y-0.5">
                   <a
                     href={`mailto:${PROFILE.email}`}
                     className="block hover:text-[#1E1E24] transition-colors"
@@ -100,62 +122,12 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
 
             {/* Right (Desktop) / Below (Mobile): Illustrated Mascot Portrait */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[250px] sm:max-w-[320px] lg:max-w-[400px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
+              <div className="relative w-full max-w-[270px] sm:max-w-[340px] lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
                 <img
                   src={PROFILE.portraitIllustrated}
                   alt="Dwiyana Dharmayasa illustrated portrait"
                   className="w-full h-full object-contain"
                 />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. HELLO / ABOUT SECTION — STUDIO CLOSE-UP PORTRAIT */}
-      <section id="about" className="bg-white py-10 sm:py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Distinct Close-Up Crop of Studio Portrait */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/12 bg-[#0B1218]">
-                <img
-                  src={PROFILE.portraitStudioCloseup}
-                  alt="Dwiyana Dharmayasa close-up studio portrait"
-                  className="w-full h-full object-cover object-top"
-                  decoding="async"
-                />
-              </div>
-            </div>
-
-            {/* Editorial Intro Copy */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <div>
-                <p className="heading-tight text-3xl sm:text-4xl lg:text-[3rem] font-extrabold text-[#1E1E24]">
-                  {UI_COPY.hero.greeting[lang]}
-                </p>
-                <p className="heading-tight text-2xl sm:text-3xl lg:text-[2.35rem] font-medium text-[#1E1E24] mt-1">
-                  {UI_COPY.hero.introTitle[lang]}
-                </p>
-              </div>
-
-              <p className="text-base sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
-                {UI_COPY.hero.lead[lang]}
-              </p>
-
-              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-                {UI_COPY.hero.bio[lang]}
-              </p>
-
-              {/* Subtle working-edge block highlighting CS / Operations / IT reliability */}
-              <div className="surface-paper rounded-xl p-4 sm:p-5 border border-[#1E1E24]/10">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#1E1E24] mb-1">
-                  <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
-                  <span>{UI_COPY.hero.workingEdgeLabel[lang]}</span>
-                </div>
-                <p className="text-sm text-[#52525B] leading-relaxed">
-                  {UI_COPY.hero.workingEdgeBody[lang]}
-                </p>
               </div>
             </div>
           </div>

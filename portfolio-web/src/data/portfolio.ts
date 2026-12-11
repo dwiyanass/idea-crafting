@@ -117,7 +117,6 @@ export const PROFILE = {
   pdfSizeLabel: '3.6 MB',
   portraitIllustrated: '/images/hero/portrait-illustrated.webp',
   portraitStudio: '/images/hero/portrait-studio.webp',
-  portraitStudioCloseup: '/images/hero/portrait-studio-closeup.webp',
   roles: ['Social Media Strategist', 'Content Designer', 'Visual Storyteller'],
 } as const
 
