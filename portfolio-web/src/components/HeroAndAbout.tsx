@@ -35,37 +35,51 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
             {/* Left: Greeting, Name, Roles, Bio, Operational Reliability & CTAs */}
             <div className="md:col-span-7 space-y-4 sm:space-y-5">
-              {/* Role strip */}
-              <p className="text-xs sm:text-sm font-semibold text-[#52525B] flex flex-wrap items-center gap-x-2 gap-y-1">
-                {PROFILE.roles.map((role, i) => (
-                  <React.Fragment key={role}>
-                    <span>{role}</span>
-                    {i < PROFILE.roles.length - 1 && (
-                      <span className="text-[#1E1E24]/30">/</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </p>
+              {/* Mobile Editorial Profile Header Row (Text Left + Compact Portrait Right) */}
+              <div className="flex items-center justify-between gap-4 md:block">
+                <div className="min-w-0 space-y-2 sm:space-y-3">
+                  {/* Role strip */}
+                  <p className="text-[11px] sm:text-sm font-semibold text-[#52525B] flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5">
+                    {PROFILE.roles.map((role, i) => (
+                      <React.Fragment key={role}>
+                        <span>{role}</span>
+                        {i < PROFILE.roles.length - 1 && (
+                          <span className="text-[#1E1E24]/30">/</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </p>
 
-              {/* Main H1 Greeting & Name */}
-              <h1 className="space-y-1">
-                <span className="block display-tight text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#1E1E24]">
-                  {UI_COPY.hero.greeting[lang]}
-                </span>
-                <span className="block heading-tight text-2xl sm:text-3xl lg:text-[2.5rem] font-semibold text-[#1E1E24]">
-                  {UI_COPY.hero.introTitle[lang]}
-                </span>
-              </h1>
+                  {/* Main H1 Greeting & Name */}
+                  <h1 className="space-y-0.5 sm:space-y-1">
+                    <span className="block display-tight text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#1E1E24]">
+                      {UI_COPY.hero.greeting[lang]}
+                    </span>
+                    <span className="block heading-tight text-xl sm:text-3xl lg:text-[2.5rem] font-semibold text-[#1E1E24]">
+                      {UI_COPY.hero.introTitle[lang]}
+                    </span>
+                  </h1>
+                </div>
+
+                {/* Compact Illustrated Portrait on Mobile Only (Right of Greeting) */}
+                <div className="md:hidden shrink-0 w-[104px] h-[104px] sm:w-[124px] sm:h-[124px] rounded-2xl overflow-hidden border border-[#1E1E24]/12 bg-white shadow-xs">
+                  <img
+                    src={PROFILE.portraitIllustrated}
+                    alt="Dwiyana Dharmayasa illustrated portrait"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
 
               {/* Lead + Bio */}
-              <p className="text-base sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
+              <p className="text-sm sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
                 {UI_COPY.hero.lead[lang]}
               </p>
 
-              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+              <p className="text-xs sm:text-base text-[#52525B] leading-relaxed">
                 {UI_COPY.hero.bio[lang]}
               </p>
 
@@ -101,9 +115,9 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
               </div>
             </div>
 
-            {/* Right (Tablet & Desktop) / Below (Mobile): Illustrated Mascot Portrait */}
-            <div className="md:col-span-5 flex justify-center md:justify-end">
-              <div className="relative w-full max-w-[270px] sm:max-w-[320px] md:max-w-full lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
+            {/* Right (Tablet & Desktop): Large Illustrated Mascot Portrait */}
+            <div className="hidden md:flex md:col-span-5 justify-end">
+              <div className="relative w-full max-w-full lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
                 <img
                   src={PROFILE.portraitIllustrated}
                   alt="Dwiyana Dharmayasa illustrated portrait"
