@@ -64,6 +64,8 @@ export interface StaticProject {
   coverImage: string
   /** Optional multi-slide gallery for interactive carousel preview inside modal */
   slides?: string[]
+  /** Number of slides/pages for card badge indicator */
+  slideCount?: number
   aspectHint: 'square' | 'wide' | 'portrait' | 'duo'
 }
 
@@ -115,6 +117,7 @@ export const PROFILE = {
   pdfSizeLabel: '3.6 MB',
   portraitIllustrated: '/images/hero/portrait-illustrated.webp',
   portraitStudio: '/images/hero/portrait-studio.webp',
+  portraitStudioCloseup: '/images/hero/portrait-studio-closeup.webp',
   roles: ['Social Media Strategist', 'Content Designer', 'Visual Storyteller'],
 } as const
 
@@ -206,6 +209,7 @@ export const UI_COPY = {
       en: 'Aligned display names, avatar emblems, bios, and unified Linktree routing across 5 active Instagram accounts.',
       id: 'Penyeragaman nama tampilan, avatar logo unit, struktur bio, dan tautan terpadu pada 5 akun Instagram aktif.',
     },
+    channelsHint: { en: 'Click any profile to zoom', id: 'Klik profil untuk memperbesar' },
     systemRulesTitle: { en: 'System Rules & Handoff', id: 'Aturan Sistem & Handoff' },
     templatesGridTitle: { en: 'Design Templates Showcase', id: 'Galeri 12 Template Desain' },
     templatesHint: { en: 'Click any template to inspect in full size', id: 'Klik template mana saja untuk lihat ukuran penuh' },
@@ -224,8 +228,11 @@ export const UI_COPY = {
     filterReels: { en: 'Short Video 9:16', id: 'Video Pendek 9:16' },
     filterYoutube: { en: 'YouTube 16:9', id: 'YouTube 16:9' },
     allBrands: { en: 'All Brands', id: 'Semua Brand' },
+    brandFilterLabel: { en: 'Brand:', id: 'Brand:' },
     inspectWork: { en: 'Inspect Showcase', id: 'Lihat Detail' },
-    watchVideo: { en: 'Watch Video', id: 'Tonton Video' },
+    watchVideo: { en: 'Watch Reel', id: 'Tonton Video' },
+    viewDetails: { en: 'View Details', id: 'Lihat Detail' },
+    reelsHint: { en: 'Swipe or click any poster for full details', id: 'Geser atau klik poster untuk lihat detail' },
     watchSeries: { en: 'Watch Series on YouTube', id: 'Tonton Seri di YouTube' },
     deliverableLabel: { en: 'Deliverable', id: 'Output' },
     roleLabel: { en: 'Role', id: 'Peran' },
@@ -256,6 +263,7 @@ export const UI_COPY = {
       en: 'AI-assisted visual composition combined with structured editorial typography in Canva & Figma.',
       id: 'Komposisi visual berbantuan AI dipadukan dengan tipografi editorial terstruktur di Canva & Figma.',
     },
+    posterCta: { en: 'Inspect Full Poster', id: 'Lihat Poster Penuh' },
     musicTitle: { en: 'Music + Artwork — The Last Boulevard', id: 'Musik + Artwork — The Last Boulevard' },
     musicSub: {
       en: 'Original AI-directed atmospheric track paired with custom moody nocturnal cover artwork.',
@@ -494,6 +502,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
     },
     coverImage: '/images/content/paps-s1.webp',
     slides: ['/images/content/paps-s1.webp', '/images/content/paps-s2.webp', '/images/content/paps-s3.webp'],
+    slideCount: 3,
     aspectHint: 'square',
   },
   {
@@ -508,6 +517,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Mengulas detail pengerjaan pagar vila tropis — panel bambu, rangka besi, hingga kisi-kisi vertikal — untuk membangun kepercayaan calon klien dan mendorong konsultasi.',
     },
     coverImage: '/images/content/daker-bedah.webp',
+    slideCount: 5,
     aspectHint: 'wide',
   },
   {
@@ -522,6 +532,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Memperkenalkan program unggulan praktik bahasa Inggris bersama penutur asing untuk mengatasi rasa takut berbicara siswa, didukung dokumentasi foto asli sekolah.',
     },
     coverImage: '/images/content/tawakkal-bbb.webp',
+    slideCount: 5,
     aspectHint: 'wide',
   },
   {
@@ -536,6 +547,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Komik edukatif dengan karakter ramah yang menjelaskan proses klorofil dan fotosintesis secara ringan untuk orang tua dan siswa.',
     },
     coverImage: '/images/content/tawakkal-comic.webp',
+    slideCount: 5,
     aspectHint: 'wide',
   },
   {
@@ -550,6 +562,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'E-flyer pendaftaran 2 halaman yang merangkum program unggulan, jadwal harian, fasilitas, dan QR pendaftaran agar mudah dibaca orang tua di WhatsApp dan Instagram.',
     },
     coverImage: '/images/content/tawakkal-spmb.webp',
+    slideCount: 2,
     aspectHint: 'duo',
   },
   {
@@ -564,6 +577,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Layout apresiasi yang hangat untuk pelantikan pimpinan dan kelulusan perguruan tinggi siswa dengan hierarki foto rapi dan palet selaras brand.',
     },
     coverImage: '/images/content/tawakkal-milestone.webp',
+    slideCount: 2,
     aspectHint: 'duo',
   },
   {
@@ -578,6 +592,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Pasangan kampanye kemanusiaan: poster ajakan donasi dengan QRIS/rekening yang jelas, dilanjutkan laporan transparansi Rp 4.540.000 untuk menjaga amanah donatur.',
     },
     coverImage: '/images/content/tawakkal-fundraising.webp',
+    slideCount: 2,
     aspectHint: 'duo',
   },
   {
@@ -592,6 +607,7 @@ export const STATIC_PROJECTS: StaticProject[] = [
       id: 'Visual pembuka yang mencuri perhatian dengan sentuhan humor ringan untuk pasar lokal Bali, berlanjut mulus ke ajakan konsultasi anti-ribet.',
     },
     coverImage: '/images/content/daker-kandang.webp',
+    slideCount: 2,
     aspectHint: 'duo',
   },
   {

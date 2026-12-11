@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { type Lang, type StaticProject, UI_COPY } from '../data/portfolio'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { type Lang, type ShortVideoItem, type StaticProject, UI_COPY } from '../data/portfolio'
 
 export interface LightboxImage {
   src: string
@@ -265,6 +265,102 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, lang, o
               </p>
               <p className="font-semibold text-[#1E1E24]">{project.role[lang]}</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface ReelDetailModalProps {
+  reel: ShortVideoItem | null
+  lang: Lang
+  onClose: () => void
+}
+
+export const ReelDetailModal: React.FC<ReelDetailModalProps> = ({ reel, lang, onClose }) => {
+  useEffect(() => {
+    if (!reel) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = ''
+    }
+  }, [reel, onClose])
+
+  if (!reel) return null
+
+  return (
+    <div
+      id="reel-detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={reel.title}
+      className="fixed inset-0 z-50 bg-[#1E1E24]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden border border-[#1E1E24]/15 shadow-2xl animate-fade-up"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-12">
+          {/* 9:16 Poster Preview */}
+          <div className="sm:col-span-5 bg-[#141418] relative flex items-center justify-center p-4 sm:p-0">
+            <img
+              src={reel.thumbnail}
+              alt={reel.title}
+              className="w-44 sm:w-full aspect-[9/16] sm:h-full object-cover rounded-xl sm:rounded-none"
+            />
+          </div>
+
+          {/* Context & Watch CTA */}
+          <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#52525B]">
+                    {reel.brand} · {reel.tag[lang]}
+                  </p>
+                  <h3 className="heading-tight text-xl sm:text-2xl font-extrabold text-[#1E1E24] mt-1">
+                    {reel.title}
+                  </h3>
+                </div>
+                <button
+                  id="reel-modal-close-btn"
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="w-8 h-8 rounded-lg bg-[#F6F6F3] hover:bg-[#1E1E24] text-[#1E1E24] hover:text-[#F4FF7D] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <p className="text-sm text-[#52525B] leading-relaxed">{reel.content[lang]}</p>
+
+              <div className="pt-3 border-t border-[#1E1E24]/10 text-xs sm:text-sm">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#71717A] mb-1">
+                  {UI_COPY.contentDesign.roleLabel[lang]}
+                </p>
+                <p className="font-semibold text-[#1E1E24]">{reel.role[lang]}</p>
+              </div>
+            </div>
+
+            <a
+              id="reel-modal-watch-btn"
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-bold text-sm transition-colors"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>{UI_COPY.contentDesign.watchVideo[lang]}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>

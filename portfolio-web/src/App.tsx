@@ -8,9 +8,10 @@ import {
   CaseStudyModal,
   ImageLightbox,
   type LightboxImage,
+  ReelDetailModal,
 } from './components/LightboxAndModal'
 import { Navbar } from './components/Navbar'
-import type { Lang, StaticProject } from './data/portfolio'
+import type { Lang, ShortVideoItem, StaticProject } from './data/portfolio'
 
 export function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -23,6 +24,7 @@ export function App() {
   })
 
   const [selectedProject, setSelectedProject] = useState<StaticProject | null>(null)
+  const [selectedReel, setSelectedReel] = useState<ShortVideoItem | null>(null)
   const [lightboxState, setLightboxState] = useState<{
     images: LightboxImage[]
     index: number
@@ -48,7 +50,11 @@ export function App() {
       <main>
         <HeroAndAbout lang={lang} />
         <BrandSyncSection lang={lang} onOpenLightbox={openLightbox} />
-        <ContentDesignSection lang={lang} onSelectProject={setSelectedProject} />
+        <ContentDesignSection
+          lang={lang}
+          onSelectProject={setSelectedProject}
+          onSelectReel={setSelectedReel}
+        />
         <AiExplorationSection lang={lang} onOpenLightbox={openLightbox} />
         <ExperienceAndContact lang={lang} />
       </main>
@@ -58,6 +64,12 @@ export function App() {
         project={selectedProject}
         lang={lang}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <ReelDetailModal
+        reel={selectedReel}
+        lang={lang}
+        onClose={() => setSelectedReel(null)}
       />
 
       <ImageLightbox

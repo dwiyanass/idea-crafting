@@ -30,14 +30,14 @@ interface ChapterBannerProps {
 /** Editorial full-bleed highlighter yellow chapter divider directly inspired by slides 7, 15, and 24 */
 export const ChapterBanner: React.FC<ChapterBannerProps> = ({ number, title, id }) => (
   <div id={id} className="bg-[#F4FF7D] border-y border-[#1E1E24]/10">
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10 lg:py-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#1E1E24]/75 mb-4">
-            <Sparkle className="w-4 h-4" color="#1E1E24" />
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#1E1E24]/75 mb-2.5 sm:mb-3">
+            <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
             <span>Chapter {number}</span>
           </div>
-          <h2 className="heading-tight text-4xl sm:text-5xl lg:text-[4rem] font-extrabold text-[#1E1E24]">
+          <h2 className="heading-tight text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold text-[#1E1E24]">
             {title}
           </h2>
         </div>
@@ -47,7 +47,7 @@ export const ChapterBanner: React.FC<ChapterBannerProps> = ({ number, title, id 
           viewBox="0 0 120 56"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-20 sm:w-28 lg:w-32 h-auto text-[#1E1E24] shrink-0 self-end"
+          className="w-16 sm:w-22 lg:w-24 h-auto text-[#1E1E24] shrink-0 self-end"
           aria-hidden="true"
         >
           <path
