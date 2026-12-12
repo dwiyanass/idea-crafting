@@ -37,9 +37,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang }) => {
               <Sparkle className="w-4 h-4" color="#F4FF7D" />
             </span>
             <span>{PROFILE.shortName}</span>
-            <span className="hidden sm:inline text-[#71717A] font-medium text-xs tracking-normal">
-              · 2026
-            </span>
           </a>
 
           {/* Tablet (md+) & Laptop: ALL nav links visible directly in the top bar */}

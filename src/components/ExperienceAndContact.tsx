@@ -131,7 +131,7 @@ export const ExperienceAndContact: React.FC<ExperienceAndContactProps> = ({ lang
                   id="contact-download-pdf-btn"
                   href={PROFILE.pdfHref}
                   download="Dwiyana-Dharmayasa-Portfolio-2026.pdf"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#1E1E24]/25 hover:bg-[#1E1E24] hover:text-[#F4FF7D] text-[#1E1E24] text-xs sm:text-sm font-bold transition-colors self-start sm:self-center"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#1E1E24]/25 hover:bg-[#1E1E24] hover:text-[#F4FF7D] text-[#1E1E24] text-xs sm:text-sm font-bold transition-colors self-start sm:self-center"
                 >
                   <Download className="w-4 h-4" />
                   <span>

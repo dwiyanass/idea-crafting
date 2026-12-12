@@ -70,7 +70,7 @@ export const BrandSyncSection: React.FC<BrandSyncSectionProps> = ({ lang, onOpen
             </div>
 
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-full max-w-sm rounded-2xl surface-paper border border-[#1E1E24]/10 p-6 sm:p-7 flex items-center justify-center">
+              <div className="w-full max-w-sm rounded-2xl bg-white border border-[#1E1E24]/10 p-6 sm:p-7 flex items-center justify-center">
                 <img
                   src={BRAND_SYNC_DATA.mainLogo}
                   alt="Yayasan Tawakkal Main Unified Logo"
@@ -101,7 +101,7 @@ export const BrandSyncSection: React.FC<BrandSyncSectionProps> = ({ lang, onOpen
                   {BRAND_SYNC_DATA.objectives.map((obj) => (
                     <div
                       key={obj.badge.en}
-                      className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 pt-2.5 first:pt-0 border-t first:border-t-0 border-[#1E1E24]/8"
+                      className="flex flex-col items-start gap-1.5 pt-2.5 first:pt-0 border-t first:border-t-0 border-[#1E1E24]/8"
                     >
                       <span className="inline-block px-2.5 py-0.5 rounded bg-[#F4FF7D] text-[#1E1E24] font-display font-bold text-xs shrink-0 self-start">
                         {obj.badge[lang]}
@@ -259,12 +259,12 @@ export const BrandSyncSection: React.FC<BrandSyncSectionProps> = ({ lang, onOpen
                   id={`ig-channel-${ch.id}`}
                   type="button"
                   onClick={() => onOpenLightbox(igLightboxImages, idx)}
-                  className="group relative w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-xl overflow-hidden border border-[#1E1E24]/12 bg-[#0F1115] text-left editorial-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1E1E24]"
+                  className="group relative w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-xl overflow-hidden border border-[#1E1E24]/12 bg-black text-left editorial-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1E1E24]"
                 >
                   <img
                     src={ch.image}
                     alt={`${ch.unit} Instagram profile (${ch.handle})`}
-                    className="w-full h-auto block"
+                    className="w-full h-auto block bg-black rounded-2xl"
                     decoding="async"
                   />
                   <div className="px-3 py-2 bg-[#16181D] border-t border-white/10 flex items-center justify-between gap-2">
