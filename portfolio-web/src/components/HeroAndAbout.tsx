@@ -65,7 +65,7 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                 </div>
 
                 {/* Compact Illustrated Portrait on Mobile Only (Right of Greeting) */}
-                <div className="md:hidden shrink-0 w-[104px] h-[104px] sm:w-[124px] sm:h-[124px] rounded-2xl overflow-hidden border border-[#1E1E24]/12 bg-white shadow-xs">
+                <div className="md:hidden shrink-0 w-[104px] h-[104px] sm:w-[124px] sm:h-[124px] rounded-2xl overflow-hidden bg-white">
                   <img
                     src={PROFILE.portraitIllustrated}
                     alt="Dwiyana Dharmayasa illustrated portrait"
@@ -117,7 +117,7 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
 
             {/* Right (Tablet & Desktop): Large Illustrated Mascot Portrait */}
             <div className="hidden md:flex md:col-span-5 justify-end">
-              <div className="relative w-full max-w-full lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden border border-[#1E1E24]/10 bg-white">
+              <div className="relative w-full max-w-full lg:max-w-[430px] aspect-square rounded-2xl overflow-hidden bg-white">
                 <img
                   src={PROFILE.portraitIllustrated}
                   alt="Dwiyana Dharmayasa illustrated portrait"
