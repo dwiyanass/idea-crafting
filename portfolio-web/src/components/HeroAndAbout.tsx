@@ -61,37 +61,6 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                   />
                 </div>
               </div>
-
-              {/* Compact Operational Reliability block */}
-              <div className="surface-paper rounded-xl p-3.5 sm:p-4 border border-[#1E1E24]/10">
-                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#1E1E24] mb-1">
-                  <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
-                  <span>{UI_COPY.hero.workingEdgeLabel[lang]}</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
-                  {UI_COPY.hero.workingEdgeBody[lang]}
-                </p>
-              </div>
-
-              {/* Primary CTAs */}
-              <div className="pt-2 border-t border-[#1E1E24]/10 flex flex-wrap items-center gap-2.5">
-                <a
-                  id="hero-explore-btn"
-                  href="#brand-sync"
-                  className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-semibold text-xs sm:text-sm transition-colors"
-                >
-                  <span>{UI_COPY.hero.ctaPrimary[lang]}</span>
-                  <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </a>
-                <a
-                  id="hero-contact-btn"
-                  href="#contact"
-                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#F4FF7D] hover:bg-[#EAF852] text-[#1E1E24] font-semibold text-xs sm:text-sm border border-[#1E1E24]/15 transition-colors"
-                >
-                  <span>{UI_COPY.hero.ctaSecondary[lang]}</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </a>
-              </div>
             </div>
 
             {/* Right (Tablet & Desktop): Large Illustrated Mascot Portrait */}
@@ -103,6 +72,38 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                   className="w-full h-full object-contain"
                 />
               </div>
+            </div>
+          </div>
+
+          {/* Unified Horizontal Band: Operational Reliability (left) + CTAs (right) */}
+          <div className="mt-6 sm:mt-8 surface-paper rounded-2xl p-4 sm:p-5 lg:p-6 border border-[#1E1E24]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#1E1E24] mb-1">
+                <Sparkle className="w-3.5 h-3.5" color="#1E1E24" />
+                <span>{UI_COPY.hero.workingEdgeLabel[lang]}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                {UI_COPY.hero.workingEdgeBody[lang]}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                id="hero-explore-btn"
+                href="#brand-sync"
+                className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#1E1E24] hover:bg-[#2F2F38] text-[#F4FF7D] font-semibold text-xs sm:text-sm transition-colors"
+              >
+                <span>{UI_COPY.hero.ctaPrimary[lang]}</span>
+                <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </a>
+              <a
+                id="hero-contact-btn"
+                href="#contact"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#F4FF7D] hover:bg-[#EAF852] text-[#1E1E24] font-semibold text-xs sm:text-sm border border-[#1E1E24]/15 transition-colors"
+              >
+                <span>{UI_COPY.hero.ctaSecondary[lang]}</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </a>
             </div>
           </div>
         </div>
