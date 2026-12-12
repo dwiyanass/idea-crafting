@@ -26,25 +26,34 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
       {/* 1. UNIFIED HERO & ABOUT — 1-SCREEN EDITORIAL INTRO WITH ILLUSTRATED PORTRAIT */}
       <section id="about" className="bg-white border-b border-[#1E1E24]/10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 sm:pt-10 lg:pt-12 pb-10 sm:pb-12 lg:pb-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center">
             {/* Left: Greeting, Name, Bio, Operational Reliability & CTAs */}
             <div className="md:col-span-7 space-y-4 sm:space-y-5">
-              {/* Mobile Editorial Profile Header Row (Text Left + Compact Portrait Right) */}
-              <div className="flex items-center justify-between gap-4 md:block">
-                <div className="min-w-0">
+              {/* Mobile & Desktop Text + Portrait Row */}
+              <div className="flex items-center justify-between gap-3.5 sm:gap-5 md:block">
+                <div className="min-w-0 flex-1 space-y-2.5 sm:space-y-3.5">
                   {/* Main H1 Greeting & Name */}
                   <h1 className="space-y-0.5 sm:space-y-1">
                     <span className="block display-tight text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#1E1E24]">
                       {UI_COPY.hero.greeting[lang]}
                     </span>
-                    <span className="block heading-tight text-xl sm:text-3xl lg:text-[2.5rem] font-semibold text-[#1E1E24]">
+                    <span className="block heading-tight text-lg sm:text-3xl lg:text-[2.5rem] font-semibold text-[#1E1E24]">
                       {UI_COPY.hero.introTitle[lang]}
                     </span>
                   </h1>
+
+                  {/* Lead + Bio */}
+                  <p className="text-xs sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
+                    {UI_COPY.hero.lead[lang]}
+                  </p>
+
+                  <p className="text-[11px] sm:text-base text-[#52525B] leading-relaxed">
+                    {UI_COPY.hero.bio[lang]}
+                  </p>
                 </div>
 
-                {/* Compact Illustrated Portrait on Mobile Only (Right of Greeting) */}
-                <div className="md:hidden shrink-0 w-[104px] h-[104px] sm:w-[124px] sm:h-[124px] rounded-2xl overflow-hidden bg-white">
+                {/* Illustrated Portrait on Mobile Only (Right of Greeting + Bio) */}
+                <div className="md:hidden shrink-0 w-[112px] sm:w-[150px] aspect-square rounded-2xl overflow-hidden bg-white self-center">
                   <img
                     src={PROFILE.portraitIllustrated}
                     alt="Dwiyana Dharmayasa illustrated portrait"
@@ -52,15 +61,6 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
                   />
                 </div>
               </div>
-
-              {/* Lead + Bio */}
-              <p className="text-sm sm:text-lg font-medium text-[#1E1E24] leading-relaxed">
-                {UI_COPY.hero.lead[lang]}
-              </p>
-
-              <p className="text-xs sm:text-base text-[#52525B] leading-relaxed">
-                {UI_COPY.hero.bio[lang]}
-              </p>
 
               {/* Compact Operational Reliability block */}
               <div className="surface-paper rounded-xl p-3.5 sm:p-4 border border-[#1E1E24]/10">
