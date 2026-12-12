@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDownRight, ArrowRight, MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowRight } from 'lucide-react'
 import {
   AI_TOOLS,
   CORE_TOOLS,
@@ -25,34 +25,13 @@ export const HeroAndAbout: React.FC<HeroAndAboutProps> = ({ lang }) => {
     <div id="top">
       {/* 1. UNIFIED HERO & ABOUT — 1-SCREEN EDITORIAL INTRO WITH ILLUSTRATED PORTRAIT */}
       <section id="about" className="bg-white border-b border-[#1E1E24]/10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-8 lg:pt-10 pb-10 sm:pb-12 lg:pb-14">
-          {/* Editorial top metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[#52525B] mb-6 sm:mb-8">
-            <span className="font-semibold text-[#1E1E24]">{UI_COPY.hero.eyebrow[lang]}</span>
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#1E1E24]" />
-              {PROFILE.location}
-            </span>
-          </div>
-
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 sm:pt-10 lg:pt-12 pb-10 sm:pb-12 lg:pb-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
-            {/* Left: Greeting, Name, Roles, Bio, Operational Reliability & CTAs */}
+            {/* Left: Greeting, Name, Bio, Operational Reliability & CTAs */}
             <div className="md:col-span-7 space-y-4 sm:space-y-5">
               {/* Mobile Editorial Profile Header Row (Text Left + Compact Portrait Right) */}
               <div className="flex items-center justify-between gap-4 md:block">
-                <div className="min-w-0 space-y-2 sm:space-y-3">
-                  {/* Role strip */}
-                  <p className="text-[11px] sm:text-sm font-semibold text-[#52525B] flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5">
-                    {PROFILE.roles.map((role, i) => (
-                      <React.Fragment key={role}>
-                        <span>{role}</span>
-                        {i < PROFILE.roles.length - 1 && (
-                          <span className="text-[#1E1E24]/30">/</span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </p>
-
+                <div className="min-w-0">
                   {/* Main H1 Greeting & Name */}
                   <h1 className="space-y-0.5 sm:space-y-1">
                     <span className="block display-tight text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#1E1E24]">
